@@ -964,6 +964,11 @@ body #dock #bar{grid-template-columns:repeat(9,auto)!important}
 #kapW .rkR{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;background:#fff8e455;opacity:.55}#kapW .rkR.ok{opacity:1}#kapW .rkR.cur{background:#F5D06155;outline:2px solid #d4af37}
 #kapW .rkR b{font-size:11.5px;flex:1}#kapW .rkR small{font-size:10px;color:#6a4a2a}
 
+#crewP{font-size:10.5px;color:#f0dfb0;margin-top:2px}#crewP b{color:#9fe08a}#crewP b.lo{color:#ff7a6a}
+#kapW .kpT{flex-wrap:nowrap;overflow-x:auto}#kapW .kpT button{flex:0 0 auto;padding:7px 10px;font-size:12px}
+#kapW .arL{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:400 26px/1 'Lilita One',system-ui;background:#2b1d14;color:var(--c);border:3px solid var(--c)}
+#kapW .arL{flex:0 0 54px}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B2239"><link rel="apple-touch-icon" href="icon-192.png"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 </head>
@@ -1025,7 +1030,7 @@ body #dock #bar{grid-template-columns:repeat(9,auto)!important}
 <div id="tutB"><b id="tutW"></b><span id="tutT"></span></div>
 <div id="shipV"><div class="box"><div class="mh"><h2 id="sT">Graue Witwe</h2><button class="x" id="sX" aria-label="Schließen">×</button></div><div class="sea"><div class="rig"><div class="mast" style="left:34%"></div><div class="sl" style="left:calc(34% + 9px)"></div><div class="fl" style="left:calc(34% + 9px)"></div><div class="mast" style="left:64%"></div><div class="sl" style="left:calc(64% + 9px)"></div></div><div class="hull" id="sHull"></div></div><div class="mb" id="sInfo"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>window.KW_BUILD='1797898525';window.KW_NEWS=["<b>Neu: Rang und Ehre!</b> Für Siege bekommst du Rangpunkte. Es gibt 15 Ränge vom Schiffsjungen bis zum Flottenadmiral, und dein Abzeichen steht neben deinem Namen.", "Jede Beförderung bringt Taler und Perlen. Unter Kapitän und dann Rang siehst du alle Stufen.", "Werkstatt: Kanonen und Segel lassen sich mit Rohstoffen bis +5 veredeln (Kapitän, Ausrüstung).", "Beute: Gegner, Ungeheuer und Bosse lassen manchmal Kanonen und Segel fallen."];</script>
+<script>window.KW_BUILD='1797899152';window.KW_NEWS=["<b>Besatzung, Arena und Gildenraid!</b> Alles unter dem Knopf „Kapitän“ (Hut).", "Besatzung: Dein Schiff braucht Matrosen. Im Kampf gehen welche verloren, im Hafen heuerst du neue an. Wenig Besatzung = langsameres Nachladen und Segeln.", "Arena: Eins gegen eins gegen gleich starke Kapitäne. Wertung, 5 Ligen von Bronze bis Legende, Bestenliste. 5 Kämpfe am Tag gratis.", "Gildenraid: Jede Woche kämpft deine Gilde gemeinsam gegen den Tiefseekoloss. Euer Schaden zählt zusammen, besiegt ihn für die Raid-Truhe."];</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -1126,6 +1131,9 @@ function makeRoom(uid){
   joinMap(0);
   setInterval(()=>{if(myP&&map!==null)rt.ref('rooms/'+map+'/'+peer).set({u:uid,p:myP,t:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{});emitPeers()},10000);
   const cKey=c=>String(c).replace(/[.#$\[\]\/]/g,'_').slice(0,40);
+  window.KWRAID={
+    get(k){return rt.ref('ev/'+k).once('value').then(sn=>{const v=sn.val()||{};return Object.values(v).filter(e=>e&&e.u)})},
+    put(k,o){return rt.ref('ev/'+k+'/'+uid).set({u:uid,n:String(o.n||'').slice(0,16),d:Math.max(0,Math.round(+o.d||0)),t:firebase.database.ServerValue.TIMESTAMP})}};
   window.KWCHAT={uid,
     send(ch,o){return rt.ref('ev/c_'+cKey(ch)).push({u:uid,n:String(o.n||'').slice(0,24),g:String(o.g||'').slice(0,6),x:String(o.x||'').slice(0,140),t:firebase.database.ServerValue.TIMESTAMP})},
     listen(ch,cb){const r=rt.ref('ev/c_'+cKey(ch)).orderByChild('t').limitToLast(40);const f=sn=>{const v=sn.val();if(v&&v.x)cb(Object.assign({id:sn.key},v))};r.on('child_added',f);return()=>r.off('child_added',f)}};
@@ -2638,7 +2646,7 @@ function mpStep(dt){if(!MP.room||!me)return;
   const st={n:P.capName||'Kapitän',m:S.map,x:Math.round(me.x),z:Math.round(me.z),h:Math.round(me.h*100)/100,ty:me.type,hp:Math.round(Math.max(0,me.hp)),mx:Math.round(me.st.hp),l:level(),pvp:P.pvp?1:0,d:me.dead?1:0,g:gTag(P.gid)||''};
   const js=JSON.stringify(st);if(js!==MP.last){MP.last=js;MP.room.presence(st).catch(()=>{})}
   if((MP.dbT-=.12)<=0){MP.dbT=30;mpSave()}}
-function mpSave(){if(!MP.db||!MP.uid)return;const d={n:(P.capName||'Kapitän').slice(0,16),l:level(),s:P.sunk,c:P.caps,r:myPts(),ship:P.ship,akt:(QUESTS[P.q]||{akt:3}).akt,g:P.gid||null,t:Date.now()};
+function mpSave(){if(!MP.db||!MP.uid)return;const d={n:(P.capName||'Kapitän').slice(0,16),l:level(),s:P.sunk,c:P.caps,r:myPts(),ship:P.ship,akt:(QUESTS[P.q]||{akt:3}).akt,g:P.gid||null,e:(P.ar&&P.ar.elo)||1000,rp:P.rp||0,t:Date.now()};
   const key=JSON.stringify(Object.assign({},d,{t:0}));if(key===MP.dbLast)return;MP.dbLast=key;MP.db.doc('spieler/'+MP.uid).set(d).catch(()=>{MP.dbLast=''})}
 function mpShotSend(list,ammo){if(!MP.room||!MP.ok||!list.length)return;MP.room.emit('shot',{m:S.map,a:ammo,b:list.slice(0,12)}).catch(()=>{})}
 function mpShot(msg){if(msg.isMe||!me)return;const d=msg.data||{};if(d.m!==S.map||!Array.isArray(d.b))return;const src=S.ships.find(s=>s.remote===msg.peer);
@@ -2746,7 +2754,7 @@ addEventListener('resize',resize);
 let saveT=10,running=false;
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(running){sim(dt*TS);tutStep(dt);moreStep(dt*TS);upd20Step(dt);upd21Step(dt);upd23Step(dt);upd24Step(dt);upd25Step(dt);upd26Step(dt);upd27Step(dt);upd28Step(dt);upd29Step(dt);upd30Step(dt);upd31Step(dt);upd32Step(dt);upd34Step(dt);upd35Step(dt);upd36Step(dt);upd39Step(dt);upd40Step(dt);upd42Step(dt);upd43Step(dt);render(dt);hud(dt);if((saveT-=dt)<0){saveT=10;save()}}
+  if(running){sim(dt*TS);tutStep(dt);moreStep(dt*TS);upd20Step(dt);upd21Step(dt);upd23Step(dt);upd24Step(dt);upd25Step(dt);upd26Step(dt);upd27Step(dt);upd28Step(dt);upd29Step(dt);upd30Step(dt);upd31Step(dt);upd32Step(dt);upd34Step(dt);upd35Step(dt);upd36Step(dt);upd39Step(dt);upd40Step(dt);upd42Step(dt);upd43Step(dt);upd44Step(dt);render(dt);hud(dt);if((saveT-=dt)<0){saveT=10;save()}}
   requestAnimationFrame(loop);
 }
 
@@ -5603,6 +5611,91 @@ function rkTab(){const T=$('kapW')?.querySelector('.kpT');if(T&&!T.querySelector
 function rkStep(){if(!me||!me.lbl||!P)return;const i=rkIdx(P.rp);let b=me.lbl.querySelector('.rkW');if(!b){b=document.createElement('i');b.className='rkW';me.lbl.firstChild.before(b)}if(b.dataset.i!==String(i)){b.dataset.i=i;b.innerHTML=rkBadge(i,14);b.title=RANKS43[i][0]}}
 function upd43Step(dt){if(!P)return;if(P.rp===undefined)P.rp=Math.round((P.sunk||0)*4+(P.caps||0)*40);if(S.t%1<dt)rkStep()}
 setTimeout(()=>{if(window.__kw)Object.assign(window.__kw,{rpAdd,eqDrop,RANKS43,rkIdx})},0);
+
+/* ---------- Update 44: Besatzung, Arena, Gildenraid ---------- */
+/* Besatzung */
+function crewMax(t){const T=TYPES[t||P.ship]||TYPES.schaluppe;return Math.max(12,Math.round(T.hp/18/5)*5)}
+function crewS(){if(!P)return{n:0,m:1};const m=crewMax();if(typeof P.sailors!=='number')P.sailors=m;if(P.adminShip)P.sailors=m;P.sailors=Math.max(0,Math.min(m,Math.round(P.sailors)));return{n:P.sailors,m}}
+function crewF(){const c=crewS();return c.m?c.n/c.m:1}
+const _stats44=stats;stats=function(s){const st=_stats44(s);if(s&&s===me&&P){const f=crewF();st.rel*=1+(1-f)*.7;st.spd*=.75+.25*f;st.turn*=.8+.2*f}return st};
+const _crewPow44=crewPow;crewPow=function(){return _crewPow44()*(.3+.7*crewF())};
+let crewLossAcc=0,crewWarnT=-99;
+const _dmg44=damage;damage=function(s,d,src,ammo){const was=s===me&&me&&!me.dead?me.hp:null;const r=_dmg44.apply(this,arguments);
+  if(was!==null&&me&&P){const lost=Math.max(0,was-Math.max(0,me.hp));crewLossAcc+=lost/me.st.hp*crewMax()*.35;if(crewLossAcc>=1){const n=Math.floor(crewLossAcc);crewLossAcc-=n;P.sailors=Math.max(0,crewS().n-n);restat();
+    if(crewF()<.5&&S.t-crewWarnT>20){crewWarnT=S.t;toast('Deine Besatzung schrumpft! Heuere im Hafen neue Matrosen an.',true)}}}return r};
+const _sink44=sink;sink=function(s,src){if(s===me&&P){P.sailors=Math.floor(crewS().n*.5)}return _sink44.apply(this,arguments)};
+function crewCost(n){return n*25}
+function crewHire(n){const c=crewS();n=Math.min(n,c.m-c.n);if(n<=0)return;if(!inPort()&&!safeMap(S.map)){toast('Matrosen heuerst du im Hafen an',true);return}const g=crewCost(n);if(P.gold<g){toast('Zu wenig Taler',true);return}P.gold-=g;P.sailors+=n;restat();sfx('coin');save()}
+function crewHud(){let e=$('crewP');if(!e){const hb=$('hpB');const box=hb&&hb.closest('.stat');if(!box)return;e=document.createElement('div');e.id='crewP';box.append(e)}const c=crewS();e.innerHTML=`⚓ Besatzung <b class="${c.n/c.m<.5?'lo':''}">${c.n}/${c.m}</b>`}
+
+/* Arena */
+const LIGA=[['Bronze',0,'#c98a4a'],['Silber',1100,'#c9d2dc'],['Gold',1300,'#F5D061'],['Platin',1500,'#7fe0e0'],['Legende',1700,'#e07ae0']];
+function arS(){const d=new Date().toDateString();P.ar=P.ar||{elo:1000,w:0,l:0,day:'',used:0};if(P.ar.day!==d){P.ar.day=d;P.ar.used=0}return P.ar}
+function liga(e){let i=0;LIGA.forEach((L,k)=>{if(e>=L[1])i=k});return i}
+const AR_NAMES=['Kpt. Salzbart','Rote Mara','Jon Tiefgang','Eiserne Ilka','Bent Brecher','Sturm-Sina','Kpt. Krähenfuß','Lasse Leck','Grete Gischt','Ole Ankertau','Kpt. Nebelhorn','Fiete Flaute'];
+function arStart(){if(typeof MS==='undefined'||MS.on)return;if(tutOn()){toast('Erst das Tutorial beenden',true);return}const A=arS();
+  if(A.used>=5&&P.pearls<5){toast('Heute keine Arena-Kämpfe mehr frei',true);return}if(A.used>=5)P.pearls-=5;A.used++;document.getElementById('kapW')?.classList.remove('on');
+  const L={n:'Arena',t:'arena',k:1};Object.assign(MS,{on:true,i:-2,L,t:0,c:0,score:0,back:{map:S.map,x:me.x,z:me.z},W:{freiT:W.freiT,patT:W.patT,bossT:W.bossT,monT:W.monT,krakeT:W.krakeT},buoys:[],wave:0,ended:false});
+  closeMenu&&closeMenu();goMap(1,null);me.hp=me.st.hp;kfClear();W.freiT=W.patT=W.bossT=W.monT=W.krakeT=1e9;
+  const oe=Math.round(A.elo+rnd(-120,120)),f=clamp(1+(oe-A.elo)/1000,.82,1.18),pool=['schaluppe','kogge','schoner','brigg','xebeke','korvette','kriegsbrigg','fregatte','bark','galeone'];
+  const ti=clamp(pool.indexOf(P.ship)>=0?pool.indexOf(P.ship):Math.floor(level()/2),0,pool.length-1);const type=pool[clamp(ti+Math.round(rnd(-1,1)),0,pool.length-1)];
+  const p={x:me.x,z:me.z-200};const tag=pick(['EF','NR','KK','SB','GW']);const s=spawnShip({fac:pick(['flut','rochen']),type,lvl:level(),ai:'patrol',x:p.x,z:p.z,h:0,home:p,name:`[${tag}] ${pick(AR_NAMES)}`});
+  s.ms=1;s.angry=1;s.st.hp=me.st.hp*f;s.hp=s.st.hp;s.st.dmg=me.st.dmg*f*.95;s.st.rel=me.st.rel;s.st.range=me.st.range;s.st.spd=me.st.spd*.95;s.boss=0;s.arE=oe;s.target={kind:'ship',s:me};
+  try{scene.background.set('#2a1a0e');scene.fog.color.set('#2a1a0e')}catch(e){}kfHudInit();toast(`Arena: ${s.name} (${oe} Punkte)`);sfx('win')}
+function arStep(){if(typeof MS==='undefined'||!MS.on||!MS.L||MS.L.t!=='arena'||MS.ended)return;if(MS.t>180){arEnd(false);return}if(!S.ships.some(s=>s.ms&&!s.dead)&&MS.t>1)arEnd(true)}
+function arEnd(win,quit){if(!MS.on||MS.ended)return;MS.ended=true;const A=arS(),opp=S.ships.find(s=>s.ms)||{arE:A.elo},oe=opp.arE||A.elo;const E=1/(1+Math.pow(10,(oe-A.elo)/400));const d=Math.round(32*((win?1:0)-E));
+  const l0=liga(A.elo);A.elo=Math.max(0,A.elo+d);if(win)A.w++;else A.l++;const l1=liga(A.elo);let g=0;if(win){g=300+l1*250;P.gold+=g;rpAdd(15)}
+  const back=MS.back,Wb=MS.W;MS.on=false;document.getElementById('kfHud')?.style.setProperty('display','none');goMap(back.map,null);if(me){me.x=back.x;me.z=back.z;me.hp=me.st.hp}
+  Object.assign(W,{freiT:Math.min(Wb.freiT,5),patT:Math.min(Wb.patT,12),bossT:Wb.bossT,monT:Wb.monT,krakeT:Wb.krakeT});if(l1>l0){P.pearls+=10*l1;toast(`Aufstieg in die Liga ${LIGA[l1][0]}! +${10*l1} Perlen`)}save();try{mpSave()}catch(e){}if(quit)return;
+  kwWin(win?'Arena-Sieg!':'Niederlage',`<div class="kfRes"><p style="font-size:38px;margin:4px 0">${win?'🏆':'⚓'}</p><p><b>${d>=0?'+':''}${d} Punkte</b> · jetzt ${A.elo} (${LIGA[l1][0]})</p>${win?`<p>+${fmt(g)} Taler · +15 Rangpunkte</p>`:''}<p>Kämpfe heute: ${A.used}/5 frei</p></div>`)}
+const _kfEnd44=kfEnd;kfEnd=function(win,quit){if(MS.on&&MS.L&&MS.L.t==='arena')return arEnd(win,quit);return _kfEnd44.apply(this,arguments)};
+let arTop=null,arTopT=0;function arLoad(){if(!MP||!MP.db||!MP.db.collection||Date.now()-arTopT<30000)return;arTopT=Date.now();try{MP.db.collection('spieler').orderBy('e','desc').limit(10).get().then(sn=>{arTop=[];sn.forEach(d=>arTop.push(d.data()));if(kapTab==='arena')kapRender()}).catch(()=>{})}catch(e){}}
+
+/* Gildenraid */
+const RAID_HP=300000;let RD={wk:'',list:[],t:0};
+function raidKey(){return'r_'+String(P.gid||'x').replace(/[^A-Za-z0-9_-]/g,'')+'_'+String(weekId()).replace(/[^A-Za-z0-9_-]/g,'')}
+function raidLoad(force){if(!P.gid||!window.KWRAID)return;if(!force&&Date.now()-RD.t<15000)return;RD.t=Date.now();window.KWRAID.get(raidKey()).then(l=>{RD.list=l;RD.wk=weekId();if(kapTab==='raid')kapRender()}).catch(()=>{})}
+function raidTotal(){return RD.list.reduce((a,e)=>a+(+e.d||0),0)}
+function raidMe(){P.rd=P.rd||{wk:'',d:0,day:'',used:0,claim:''};const d=new Date().toDateString();if(P.rd.wk!==weekId()){P.rd.wk=weekId();P.rd.d=0}if(P.rd.day!==d){P.rd.day=d;P.rd.used=0}return P.rd}
+function raidStart(){if(typeof MS==='undefined'||MS.on)return;if(!P.gid){toast('Gildenraids gibt es nur in einer Gilde',true);return}const R=raidMe();if(R.used>=3){toast('Heute schon 3 Raid-Angriffe gemacht',true);return}if(raidTotal()>=RAID_HP){toast('Der Koloss ist diese Woche schon besiegt',true);return}
+  R.used++;document.getElementById('kapW')?.classList.remove('on');const L={n:'Gildenraid',t:'raid',k:1,lim:120};
+  Object.assign(MS,{on:true,i:-3,L,t:0,c:0,score:0,back:{map:S.map,x:me.x,z:me.z},W:{freiT:W.freiT,patT:W.patT,bossT:W.bossT,monT:W.monT,krakeT:W.krakeT},buoys:[],wave:0,ended:false,rd:{dmg:0,addT:20}});
+  closeMenu&&closeMenu();goMap(1,null);me.hp=me.st.hp;kfClear();W.freiT=W.patT=W.bossT=W.monT=W.krakeT=1e9;
+  const p={x:me.x,z:me.z-230};const s=spawnShip({fac:'monster',type:'wal',lvl:level()+4,x:p.x,z:p.z,h:0,home:p,name:'Tiefseekoloss'});s.ms=1;s.angry=1;s.raidBoss=1;s.boss=1;s.st.hp=1e9;s.hp=1e9;s.st.dmg*=1.2;if(s.mesh)s.mesh.scale.multiplyScalar(1.8);
+  try{scene.background.set('#0a1a2a');scene.fog.color.set('#0a1a2a')}catch(e){}kfHudInit();toast('Gildenraid: 2 Minuten, so viel Schaden wie möglich!');sfx('win');save()}
+const _dmg44b=damage;damage=function(s,d,src,ammo){if(s&&s.raidBoss&&MS.on&&MS.rd){const h0=s.hp;const r=_dmg44b.apply(this,arguments);MS.rd.dmg+=Math.max(0,h0-s.hp);MS.score=Math.round(MS.rd.dmg);s.hp=Math.max(s.hp,1e8);return r}return _dmg44b.apply(this,arguments)};
+function raidStep(dt){if(typeof MS==='undefined'||!MS.on||!MS.L||MS.L.t!=='raid'||MS.ended)return;MS.rd.addT-=dt;if(MS.rd.addT<=0){MS.rd.addT=25;for(let i=0;i<2;i++)kfEnemy('schoner',level())}if(MS.t>=MS.L.lim)raidEnd(true)}
+const _kfEnd44b=kfEnd;kfEnd=function(win,quit){if(MS.on&&MS.L&&MS.L.t==='raid')return raidEnd(true,quit);return _kfEnd44b.apply(this,arguments)};
+function raidEnd(ok,quit){if(!MS.on||MS.ended)return;MS.ended=true;const dmg=Math.round(MS.rd.dmg),R=raidMe();R.d+=dmg;const g=Math.round(dmg/40);P.gold+=g;rpAdd(Math.round(dmg/2000));
+  try{window.KWRAID&&window.KWRAID.put(raidKey(),{d:R.d,n:(P.capName||'Kapitän').slice(0,16)}).then(()=>raidLoad(true))}catch(e){}
+  const back=MS.back,Wb=MS.W;MS.on=false;document.getElementById('kfHud')?.style.setProperty('display','none');goMap(back.map,null);if(me){me.x=back.x;me.z=back.z;me.hp=me.st.hp}
+  Object.assign(W,{freiT:Math.min(Wb.freiT,5),patT:Math.min(Wb.patT,12),bossT:Wb.bossT,monT:Wb.monT,krakeT:Wb.krakeT});save();if(quit)return;
+  kwWin('Raid beendet',`<div class="kfRes"><p style="font-size:38px;margin:4px 0">🐋</p><p><b>${fmt(dmg)} Schaden</b> am Tiefseekoloss</p><p>+${fmt(g)} Taler · diese Woche gesamt ${fmt(R.d)}</p></div>`)}
+function raidClaim(){const R=raidMe();if(R.claim===weekId()||raidTotal()<RAID_HP||R.d<=0)return;R.claim=weekId();P.gold+=8000;P.pearls+=25;rpAdd(100);eqDrop(3);eqDrop(3);kwWin('Raid-Truhe',`<div class="kfRes"><p style="font-size:40px;margin:4px 0">🎁</p><p>+8.000 Taler · +25 Perlen · +100 Rangpunkte · 2 Ausrüstungsteile</p></div>`);save()}
+
+/* Fenster-Tabs */
+const _kapRender44=kapRender;kapRender=function(){const t=kapTab;if(t!=='crew'&&t!=='arena'&&t!=='raid'){_kapRender44();tabs44();return}kapTab='tal';_kapRender44();kapTab=t;tabs44();const el=$('kapW');el.querySelectorAll('[data-kt]').forEach(b=>b.classList.toggle('on',b.dataset.kt===t));let h='';
+  if(t==='crew'){const c=crewS(),f=c.n/c.m,miss=c.m-c.n,port=inPort()||safeMap(S.map);h=`<div class="rkTop"><div style="font-size:44px">⚓</div><div><b>${c.n} / ${c.m} Matrosen</b><small>${esc(TYPES[P.ship].n)} · ${Math.round(f*100)} % besetzt</small><div class="rkBar"><u style="width:${Math.round(f*100)}%"></u></div></div></div>
+    <div class="kpInfo"><span>Jedes Schiff braucht Matrosen. Mit wenig Besatzung lädst du langsamer nach, segelst langsamer und enterst schwächer. Im Kampf gehen Matrosen verloren, beim Sinken die Hälfte. Neue heuerst du im Hafen an (25 Taler pro Matrose).</span></div>
+    <div class="kpRow"><div><b>Matrosen anheuern</b><small>${port?'Du bist im Hafen':'Nur im Hafen möglich'}</small></div><button class="btn" data-ka="hire" data-n="10" ${!port||miss<=0||P.gold<crewCost(Math.min(10,miss))?'disabled':''}>+10 (${fmt(crewCost(Math.min(10,miss)))} T)</button><button class="btn alt" data-ka="hire" data-n="999" ${!port||miss<=0||P.gold<crewCost(miss)?'disabled':''}>Auffüllen (${fmt(crewCost(miss))} T)</button></div>`}
+  if(t==='arena'){const A=arS(),li=liga(A.elo),L=LIGA[li],nx=LIGA[li+1];arLoad();
+    h=`<div class="rkTop"><div class="arL" style="--c:${L[2]}">${L[0][0]}</div><div><b>Liga ${L[0]} · ${A.elo} Punkte</b><small>${A.w} Siege · ${A.l} Niederlagen${nx?' · '+nx[0]+' ab '+nx[1]:''}</small></div></div>
+    <div class="kpInfo"><span>Eins gegen eins gegen einen Kapitän mit ähnlicher Wertung. Sein Schiff ist etwa so stark wie deins. Gewinnst du, steigt deine Wertung und du bekommst Taler und Rangpunkte. 5 Kämpfe am Tag sind frei, jeder weitere kostet 5 Perlen. 3 Minuten Zeit.</span></div>
+    <div class="kpRow"><div><b>Kampf suchen</b><small>Heute ${A.used}/5 freie Kämpfe genutzt</small></div><button class="btn" data-ka="arena">${A.used>=5?'Kämpfen (5 Perlen)':'Kämpfen'}</button></div>`;
+    if(arTop&&arTop.length){h+='<h6 class="eqH">Bestenliste Arena</h6>'+arTop.filter(x=>x.e).map((x,i)=>`<div class="kpRow"><b style="width:22px">${i+1}.</b><div><b>${esc(x.n||'?')}</b><small>${LIGA[liga(x.e)][0]}</small></div><b>${x.e}</b></div>`).join('')}}
+  if(t==='raid'){if(!P.gid){h='<div class="kpInfo"><span>Gildenraids gibt es nur in einer echten Gilde. Gründe eine Gilde oder tritt einer bei (Menü → Gilde). Dann greift ihr jede Woche gemeinsam den Tiefseekoloss an.</span></div>'}
+    else{raidLoad();const R=raidMe(),tot=raidTotal(),done=tot>=RAID_HP;h=`<div class="rkTop"><div style="font-size:44px">🐋</div><div><b>Tiefseekoloss</b><small>${done?'Besiegt! Holt euch die Truhe.':fmt(Math.max(0,RAID_HP-tot))+' von '+fmt(RAID_HP)+' Lebenspunkten übrig'}</small><div class="rkBar"><u style="width:${Math.round(100*Math.min(1,tot/RAID_HP))}%;background:linear-gradient(90deg,#e0443a,#ff8a5a)"></u></div></div></div>
+      <div class="kpInfo"><span>Eure Gilde kämpft die ganze Woche gemeinsam gegen den Koloss. Jeder Angriff dauert 2 Minuten, und dein Schaden zählt für alle. Ist der Koloss besiegt, bekommt jeder, der mitgekämpft hat, die Raid-Truhe. 3 Angriffe am Tag.</span></div>
+      <div class="kpRow"><div><b>Angreifen</b><small>Heute ${R.used}/3 · dein Schaden diese Woche ${fmt(R.d)}</small></div>${done?`<button class="btn" data-ka="rclaim" ${R.claim===weekId()||R.d<=0?'disabled':''}>${R.claim===weekId()?'Truhe geholt':'Truhe holen'}</button>`:`<button class="btn" data-ka="raid" ${R.used>=3?'disabled':''}>Angreifen</button>`}</div>`;
+      const top=[...RD.list].sort((a,b)=>(b.d||0)-(a.d||0));if(top.length)h+='<h6 class="eqH">Schaden der Gilde</h6>'+top.map((x,i)=>`<div class="kpRow"><b style="width:22px">${i+1}.</b><div><b>${esc(x.n||'?')}</b></div><b>${fmt(x.d||0)}</b></div>`).join('');
+      if(!window.KWRAID)h+='<p class="kpE">Hinweis: Der gemeinsame Fortschritt läuft nur auf der Spiel-Webseite.</p>'}}
+  el.querySelector('.kpB').innerHTML=h};
+function tabs44(){const T=$('kapW')?.querySelector('.kpT');if(!T)return;for(const [k,v] of [['crew','Besatzung'],['arena','Arena'],['raid','Gildenraid']])if(!T.querySelector(`[data-kt="${k}"]`)){const b=document.createElement('button');b.dataset.kt=k;b.textContent=v;T.append(b)}}
+const _kapAct44=kapAct;kapAct=function(e){const b=e.target.closest('[data-ka]');if(b&&!b.disabled){const a=b.dataset.ka;
+  if(a==='hire'){audio();crewHire(+b.dataset.n);kapRender();return}if(a==='arena'){audio();return arStart()}if(a==='raid'){audio();return raidStart()}if(a==='rclaim'){audio();raidClaim();kapRender();return}}return _kapAct44(e)};
+function upd44Step(dt){if(!P||!me)return;crewS();arStep();raidStep(dt);if(S.t%.5<dt)crewHud();if(P.ship!==upd44Step.sh){upd44Step.sh=P.ship;crewS();restat()}}
+setTimeout(()=>{if(window.__kw)Object.assign(window.__kw,{crewS,crewHire,arStart,arEnd,raidStart,raidEnd,RD,upd44Step,arStep})},0);
+const _kfHud44=kfHud;kfHud=function(){_kfHud44();if(MS.on&&MS.L&&(MS.L.t==='arena'||MS.L.t==='raid')){const h=$('kfHud');if(h){h.innerHTML=h.innerHTML.replace(/Level -\d+ · /,'');if(MS.L.t==='raid')h.innerHTML=h.innerHTML.replace(/Ziele 0\/1/,'Schaden '+fmt(MS.score||0));else h.innerHTML=h.innerHTML.replace(/Ziele 0\/1/,'Gegner 1')}}};
 
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
