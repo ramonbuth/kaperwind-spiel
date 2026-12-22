@@ -948,6 +948,15 @@ body.wbOn #group{visibility:hidden}
 #tmDig{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 120px);z-index:30;font-size:15px;padding:10px 18px;animation:fp 1.2s infinite}
 body #dock #bar{grid-template-columns:repeat(9,auto)!important}
 
+#kapW .eqL{display:flex;align-items:center;gap:8px;margin:6px 0}#kapW .eqL>b{width:64px;font:400 14px/1 'Lilita One',system-ui;color:#5d1e12}
+#kapW .eqS{display:flex;flex-wrap:wrap;gap:5px}
+#kapW .eqX{width:52px;height:52px;border-radius:10px;border:2px dashed #7a4a22;background:#fff8e466;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;color:#3a2414}
+#kapW .eqX.on{border:2px solid #3e2723;background:linear-gradient(#8a5a3a,#5d4037);color:#F5D061}#kapW .eqX i{font-style:normal;font-size:18px}#kapW .eqX small{font-size:8.5px;color:#f6e7c1}#kapW .eqX em{font-style:normal;font-size:22px;color:#7a4a22}
+#kapW .eqX.pk{outline:3px solid #1f6f78;outline-offset:1px}
+#kapW .eqPk{display:flex;flex-wrap:wrap;gap:5px;align-items:center;background:#1f6f7822;border:1px solid #1f6f78;border-radius:8px;padding:6px;margin:6px 0;font-size:12px}
+#kapW .eqSt{font-size:12px;font-weight:700;color:#2f4a2a;margin:6px 0}
+#kapW .eqH{margin:10px 0 5px;font:400 15px/1 'Lilita One',system-ui;color:#5d1e12}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B2239"><link rel="apple-touch-icon" href="icon-192.png"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 </head>
@@ -1009,7 +1018,7 @@ body #dock #bar{grid-template-columns:repeat(9,auto)!important}
 <div id="tutB"><b id="tutW"></b><span id="tutT"></span></div>
 <div id="shipV"><div class="box"><div class="mh"><h2 id="sT">Graue Witwe</h2><button class="x" id="sX" aria-label="Schließen">×</button></div><div class="sea"><div class="rig"><div class="mast" style="left:34%"></div><div class="sl" style="left:calc(34% + 9px)"></div><div class="fl" style="left:calc(34% + 9px)"></div><div class="mast" style="left:64%"></div><div class="sl" style="left:calc(64% + 9px)"></div></div><div class="hull" id="sHull"></div></div><div class="mb" id="sInfo"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>window.KW_BUILD='1797897676';window.KW_NEWS=["<b>Neu: Kapitän-Menü!</b> Rechts der Knopf mit dem Hut.", "Talente: Pro Stufe bekommst du einen Punkt für Kanonier, Navigator oder Zimmermann.", "Waffenkammer: Seeminen und Rauchtöpfe als neue Spezialwaffen in deiner Leiste.", "Schatzkarten: Ungeheuer und Bosse lassen Kartenteile fallen. Aus 4 Teilen wird eine Karte, das rote X zeigt den Schatz.", "Gezeitengrotte (ab Stufe 3): 6 Wellen mit dem Grottenwächter am Ende, einmal am Tag gratis."];</script>
+<script>window.KW_BUILD='1797898203';window.KW_NEWS=["<b>Neu: Ausrüstung!</b> Jedes Schiff hat Plätze für Kanonen und Segel. Öffne rechts „Kapitän“ und dann „Ausrüstung“.", "Kanonen und Segel kaufst du jetzt einzeln. Leere Plätze kosten Schaden und Tempo. „Bestes einbauen“ füllt alles automatisch.", "Munition wird jetzt verbraucht. Du hast 3.000 Rundkugeln an Bord, Nachschub gibt es im Laden unter Munition. Neu ist die Schwere Kugel mit 135 % Schaden.", "Realistischere Grafik: echte Materialien statt Cartoon-Konturen."];</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -1372,7 +1381,7 @@ const QUESTS=[
 /* ---------- Spielstand ---------- */
 const SAVE_KEY='kaperwind_v1';
 let P; // Spielerprofil (wird gespeichert)
-function freshProfile(){return{gold:600,pearls:5,xp:0,ship:'schaluppe',owned:['schaluppe'],upg:{rumpf:0,kanonen:0,segel:0,crew:0},ammo:{rund:Infinity,kette:40,brand:10},sel:'rund',q:0,qc:0,isl:{},pts:{kraehen:0,flut:420,rochen:380,krone:300},week:weekId(),sunk:0,caps:0,chat:[],map:11,port:11,maxMap:1,res:{planken:0,pulver:0,gewuerz:0,seide:0},mkt:{planken:1,pulver:1,gewuerz:1,seide:1},sxp:{},sail2:'leinen',sails:['leinen'],crew:[],board:[],active:[],can:'eisen',cans:['eisen'],fig:'keine',figs:['keine'],kits:3,tut:0,capName:'',cab:{kajuete:0,karten:0,kanonen:0,werkstatt:0,kombuese:0,schatz:0},heroes:[],post:{},build:null,keyAt:0,day:null,g:{xp:0,kasse:0,don:0,perks:{drill:0,bau:0,handel:0,flotte:0},mem:{},wk:{id:weekId(),caps:0,done:false}}}}
+function freshProfile(){return{gold:600,pearls:5,xp:0,ship:'schaluppe',owned:['schaluppe'],upg:{rumpf:0,kanonen:0,segel:0,crew:0},ammo:{rund:3000,schwer:50,kette:40,brand:10},sel:'rund',q:0,qc:0,isl:{},pts:{kraehen:0,flut:420,rochen:380,krone:300},week:weekId(),sunk:0,caps:0,chat:[],map:11,port:11,maxMap:1,res:{planken:0,pulver:0,gewuerz:0,seide:0},mkt:{planken:1,pulver:1,gewuerz:1,seide:1},sxp:{},sail2:'leinen',sails:['leinen'],crew:[],board:[],active:[],can:'eisen',cans:['eisen'],fig:'keine',figs:['keine'],kits:3,tut:0,capName:'',cab:{kajuete:0,karten:0,kanonen:0,werkstatt:0,kombuese:0,schatz:0},heroes:[],post:{},build:null,keyAt:0,day:null,g:{xp:0,kasse:0,don:0,perks:{drill:0,bau:0,handel:0,flotte:0},mem:{},wk:{id:weekId(),caps:0,done:false}}}}
 function weekId(){const d=new Date();const s=new Date(d);s.setDate(d.getDate()-((d.getDay()+7)%7));if(d.getDay()===0&&d.getHours()<20)s.setDate(s.getDate()-7);return s.getFullYear()+'-'+(s.getMonth()+1)+'-'+s.getDate()}
 function load(data){
   let o=data&&data.gold!=null?data:null;
@@ -1380,7 +1389,7 @@ function load(data){
   P=Object.assign(freshProfile(),o||{});if(!P.lvCap)P.lvCap=Math.floor(Math.sqrt((P.xp||0)/100))+1;
   if(o&&o.tut==null){P.tut=99;P.heroes=['juna'];P.cab.kanonen=1;P.cab.kombuese=1;P.post={kanonen:'juna'};P.capName=P.capName||'Käpt\'n'}
   P.cab=Object.assign(freshProfile().cab,P.cab||{});
-  P.ammo.rund=Infinity;if(P.port<11)P.port=P.port>=5?12:11;if(!safeMap(P.map)&&mapNo(P.map)>(P.maxMap||1))P.maxMap=mapNo(P.map);
+  if(typeof P.ammo.rund!=='number'||!isFinite(P.ammo.rund))P.ammo.rund=3000;if(P.port<11)P.port=P.port>=5?12:11;if(!safeMap(P.map)&&mapNo(P.map)>(P.maxMap||1))P.maxMap=mapNo(P.map);
   for(const n of MEMBERS)if(P.g.mem[n]==null)P.g.mem[n]=Math.round(rnd(300,9000));
   if(P.g.wk.id!==weekId())P.g.wk={id:weekId(),caps:0,done:false};
   if(P.week!==weekId()){P.week=weekId();P.pts={kraehen:0,flut:0,rochen:0,krone:0}}
@@ -1645,7 +1654,7 @@ function fire(s,t){
   const bear=Math.atan2(dx,dz),rel=Math.abs(wrapA(bear-s.h));
   const mon=TYPES[s.type].monster,broad=mon||rel>Math.PI/2-.75&&rel<Math.PI/2+.75;
   let n=broad?st.guns:1,ammo=s===me?P.sel:(s.boss?'brand':mon?'gift':'rund');
-  if(s===me&&ammo!=='rund'&&ammo!=='harp'){if(P.ammo[ammo]>=n)P.ammo[ammo]-=n;else{ammo='rund';P.sel='rund';toast('Keine Spezialmunition mehr, lade Rundkugeln');hudAmmo()}}
+  if(s===me&&ammo!=='harp'){if(P.ammo[ammo]>=n)P.ammo[ammo]-=n;else if(ammo!=='rund'){ammo='rund';P.sel='rund';toast('Diese Munition ist alle, lade Rundkugeln');hudAmmo();if(P.ammo.rund>=n)P.ammo.rund-=n;else ammo='not'}else{ammo='not';if(!W.notT||S.t-W.notT>8){W.notT=S.t;toast('Keine Rundkugeln mehr! Nur schwache Notkugeln. Nachschub im Laden unter Munition.',true)}}}
   if(s===me)taskTick('shot');const dmg=st.dmg*(AMMO[ammo]?AMMO[ammo].m:1)*(broad?1:.6)*(s===me&&me.buffDmT>0?1.4:1),sc=TYPES[s.type].sc;const mpL=[];
   for(let i=0;i<n;i++){
     const along=mon?rnd(-3,3)*sc:(n===1?(rel<Math.PI/2?8:-7):(-6+12*i/Math.max(1,n-1)))*sc;
@@ -2000,7 +2009,7 @@ function slot(id){audio();
   hudBar()}
 function hudAmmo(){hudBar()}
 function hudBar(){
-  for(const k of['rund','kette','brand']){const e=$('sl_'+k);if(!e)return;e.classList.toggle('on',P.sel===k);e.querySelector('small').textContent=k==='rund'?'∞':P.ammo[k]}
+  for(const k of['rund','kette','brand']){const e=$('sl_'+k);if(!e)return;e.classList.toggle('on',P.sel===k);e.querySelector('small').textContent=fmt(P.ammo[k]||0)}
   $('sl_flick').querySelector('small').textContent=P.kits;$('sl_flick').querySelector('.cd').style.height=(100*Math.max(0,kitCd)/12)+'%';
   const ec=escCdMax();$('sl_geleit').querySelector('small').textContent=W.escCd>0?Math.ceil(W.escCd)+' s':'bereit';$('sl_geleit').querySelector('.cd').style.height=(100*Math.max(0,W.escCd)/ec)+'%';
   for(const [k,cd,mx] of[['salve',W.salveCd,20],['boost',W.boostCd,25],['held',W.heldCd||0,30]]){const e=$('sl_'+k);e.querySelector('small').textContent=cd>0?Math.ceil(cd)+' s':'bereit';e.querySelector('.cd').style.height=(100*Math.max(0,cd)/mx)+'%'}
@@ -2096,7 +2105,7 @@ function renderMenu(){
     }
   }
   if(mTab==='laden'){
-    h+=shopBar()+dealBox()+pills('laden',{elite:'★ Elite',schiffe:'Schiffe',kanonen:'Kanonen',segel:'Segel',munition:'Munition',ausr:'Ausrüstung'});
+    h+=shopBar()+dealBox()+pills('laden',{elite:'★ Elite',schiffe:'Schiffe',munition:'Munition',ausr:'Ausrüstung'});
     if(sub.laden==='segel')for(const k in SAILS){const C=SAILS[k],own=P.sails.includes(k),cur=P.sail2===k;h+=`<div class="row"><div class="t"><b>${C.n}</b><small>${C.d}${own||!C.lvl?'':` · ab Stufe ${C.lvl}`}</small></div>`+(cur?'<span>Gehisst</span>':own?`<button class="btn alt" data-a="sail" data-k="${k}">Hissen</button>`:`<button class="btn" data-a="bsail" data-k="${k}" ${level()<(C.lvl||1)||!canPay(C.price,C.pearls)?'disabled':''}>${priceTxt(C.price,C.pearls)}</button>`)+'</div>'}
     const L=sub.laden;
     if(L==='schiffe'){for(const k in TYPES){if(TYPES[k].monster||(TYPES[k].admin&&!P.owned.includes(k)))continue;const T=TYPES[k],own=P.owned.includes(k),cur=me.type===k;
@@ -2104,7 +2113,7 @@ function renderMenu(){
       h+='<p style="color:var(--muted);font-size:14px">Kaufen geht überall, das Schiff wechseln nur im Hafen.</p>'}
     if(L==='kanonen'){for(const k in CANNONS){const C=CANNONS[k],own=P.cans.includes(k),cur=P.can===k;
       h+=`<div class="row"><div class="t"><b>${C.n}</b><small>${C.d}${own?'':` · ab Stufe ${C.lvl}`}</small></div>`+(cur?'<span>Montiert</span>':own?`<button class="btn alt" data-a="can" data-k="${k}">Montieren</button>`:`<button class="btn" data-a="bcan" data-k="${k}" ${level()<C.lvl||!canPay(C.price,C.pearls)?'disabled':''}>${priceTxt(C.price,C.pearls)}</button>`)+'</div>'}}
-    if(L==='elite')h+=eliteShop();if(L==='munition'){h+=eliteRows()+harpRow();for(const k of['kette','brand']){const a=AMMO[k];for(const n of[50,200]){const c=n*a.price;h+=`<div class="row"><div class="t"><b>${n} ${a.n}kugeln</b><small>${a.d} · ${P.ammo[k]} an Bord</small></div><button class="btn" data-a="ammo" data-k="${k}" data-n="${n}" ${P.gold<c?'disabled':''}>${fmt(c)} T</button></div>`}}}
+    if(L==='elite')h+=eliteShop();if(L==='munition'){h+=eliteRows()+harpRow();for(const k of['rund','schwer','kette','brand']){const a=AMMO[k];for(const n of(k==='rund'?[500,2000]:[50,200])){const c=Math.round(n*a.price);h+=`<div class="row"><div class="t"><b>${n} ${a.n}kugeln</b><small>${a.d} · ${fmt(P.ammo[k]||0)} an Bord</small></div><button class="btn" data-a="ammo" data-k="${k}" data-n="${n}" ${P.gold<c?'disabled':''}>${fmt(c)} T</button></div>`}}}
     if(L==='ausr'){
       h+=maatRow();h+=`<div class="row"><div class="t"><b>5 Flickzeug</b><small>Repariert auf See 30 % der Lebenspunkte · ${P.kits} an Bord</small></div><button class="btn" data-a="kits" ${P.gold<500?'disabled':''}>500 T</button></div>`;
       h+=H3('Galionsfiguren');
@@ -2189,7 +2198,7 @@ function act(a,d,btn){
   if(a==='selmap'){selMap=+d.k}
   if(a==='rep'){const miss=Math.ceil(me.st.hp-me.hp),c=Math.ceil(miss*.6);if(P.gold>=c){P.gold-=c;me.hp=me.st.hp}}
   if(a==='harpup')harpUp();eliteAct(a,d);metaAct(a,d);if(a==='gfx')gfxToggle();eliteAct2(a,d);if(a==='code')codeUse();setAct(a);
-  if(a==='ammo'){const n=+d.n,c=n*AMMO[d.k].price;if(P.gold>=c){P.gold-=c;P.ammo[d.k]+=n;sfx('coin')}}
+  if(a==='ammo'){const n=+d.n,c=Math.round(n*AMMO[d.k].price);if(P.gold>=c){P.gold-=c;P.ammo[d.k]=(P.ammo[d.k]||0)+n;sfx('coin')}}
   if(a==='kits'&&P.gold>=500){P.gold-=500;P.kits+=5;sfx('coin')}
   if(a==='pearl'&&P.pearls>=10){P.pearls-=10;P.gold+=1500}
   if(a==='upg'){const l=P.upg[d.k],c=Math.round(250*(l+1)*(l+1)*tier);if(P.gold>=c&&l<5){P.gold-=c;P.upg[d.k]++;restat();sfx('coin');progress('upg',d.k)}}
@@ -2730,7 +2739,7 @@ addEventListener('resize',resize);
 let saveT=10,running=false;
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(running){sim(dt*TS);tutStep(dt);moreStep(dt*TS);upd20Step(dt);upd21Step(dt);upd23Step(dt);upd24Step(dt);upd25Step(dt);upd26Step(dt);upd27Step(dt);upd28Step(dt);upd29Step(dt);upd30Step(dt);upd31Step(dt);upd32Step(dt);upd34Step(dt);upd35Step(dt);upd36Step(dt);upd39Step(dt);upd40Step(dt);render(dt);hud(dt);if((saveT-=dt)<0){saveT=10;save()}}
+  if(running){sim(dt*TS);tutStep(dt);moreStep(dt*TS);upd20Step(dt);upd21Step(dt);upd23Step(dt);upd24Step(dt);upd25Step(dt);upd26Step(dt);upd27Step(dt);upd28Step(dt);upd29Step(dt);upd30Step(dt);upd31Step(dt);upd32Step(dt);upd34Step(dt);upd35Step(dt);upd36Step(dt);upd39Step(dt);upd40Step(dt);upd42Step(dt);render(dt);hud(dt);if((saveT-=dt)<0){saveT=10;save()}}
   requestAnimationFrame(loop);
 }
 
@@ -5480,6 +5489,68 @@ function upd40Step(dt){if(!P)return;pk40();weapStep40(dt);tmStep(dt);grStep(dt);
   for(const id of['mine','rauch']){const e=$('sl_'+id);if(e&&S.t%.5<dt){const sm=e.querySelector('small');if(sm)sm.textContent=String(P.wp40[id]||0)}}}
 setTimeout(()=>{if(window.__kw)Object.assign(window.__kw,{kapWin,grStart,tmPart,MINES,skPts,mineDrop,smokeUse,tmDig,slot:id=>slot(id)})},0);
 const _kfHud40=kfHud;kfHud=function(){_kfHud40();if(MS.on&&MS.L&&MS.L.t==='grotte'){const h=$('kfHud');if(h){const b=h.querySelector('b');if(b&&/Level 0/.test(b.textContent))b.textContent=b.textContent.replace('Level 0 · ','');h.innerHTML=h.innerHTML.replace('Level 0 · ','').replace('Ziele','Welle')}}};
+
+/* ---------- Update 41: realistischer Look ---------- */
+const RM41={};
+function realMat41(src){if(!src||src.isMeshBasicMaterial||src.isShaderMaterial||src.isSpriteMaterial||src.isMeshStandardMaterial||src.isMeshPhysicalMaterial)return src;
+  const k='r41'+src.color.getHexString()+src.side+(src.transparent?1:0)+(src.opacity??1)+(src.map?src.map.uuid:'');if(RM41[k])return RM41[k];
+  const c=src.color.clone(),l=c.getHSL({}).l,dark=l<.14;
+  const o={color:c,side:src.side,transparent:src.transparent,opacity:src.opacity,map:src.map||null};
+  return RM41[k]=LOWQ()?new THREE.MeshLambertMaterial(o):new THREE.MeshStandardMaterial(Object.assign(o,{roughness:dark?.42:.78,metalness:dark?.5:.02}))}
+toonMat2=realMat41;realMat=realMat41;mergeStatic=_merge0;
+
+/* ---------- Update 42: Ausrüstungs-Slots und Munitionsverbrauch ---------- */
+Object.assign(AMMO,{schwer:{n:'Schwer',d:'Schwere Kugel: 135 % Schaden',m:1.35,price:3},not:{n:'Not',d:'Notkugel ohne Munition: 35 % Schaden',m:.35}});
+AMMO.rund.price=.4;AMMO.rund.d='Rundkugel, Standardmunition';
+{const i=SLOTS.findIndex(x=>x.id==='brand');SLOTS.splice(i+1,0,{id:'schwer',t:'Schwer',c:'#4a4a52'})}
+SICON.schwer='<svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="7.5" fill="#3a3a42" stroke="#140e10" stroke-width="1.6"/><circle cx="9.5" cy="9.5" r="2.2" fill="#8a8a96"/><path d="M5 18l3-2M19 18l-3-2" stroke="#e0443a" stroke-width="2" stroke-linecap="round"/></svg>';
+function eqSC(t){const T=TYPES[t]||TYPES.schaluppe;return Math.max(2,Math.min(10,Math.ceil((T.guns||3)/1.5)))}
+function eqSS(t){const T=TYPES[t]||TYPES.schaluppe;return Math.max(2,Math.min(5,(T.masts||1)+1))}
+const pieceC=k=>{const C=CANNONS[k];return{g:C.price?Math.max(200,Math.round(C.price/4/50)*50):150,p:C.pearls?Math.ceil(C.pearls/4):0}};
+const pieceS=k=>{const A=SAILS[k];return{g:A.price?Math.max(150,Math.round(A.price/3/50)*50):100,p:A.pearls?Math.ceil(A.pearls/3):0}};
+function eqP(){if(!P)return null;if(!P.eq){const nc=eqSC(P.ship),ns=eqSS(P.ship),c0=CANNONS[P.can]?P.can:'eisen',s0=SAILS[P.sail2]?P.sail2:'leinen';
+    const E={inv:{c:{},s:{}},c:Array(nc).fill(c0),s:Array(ns).fill(s0)};E.inv.c[c0]=4;E.inv.s[s0]=2;for(const k of (P.cans||[]))if(k!==c0&&CANNONS[k])E.inv.c[k]=(E.inv.c[k]||0)+2;for(const k of (P.sails||[]))if(k!==s0&&SAILS[k])E.inv.s[k]=(E.inv.s[k]||0)+1;P.eq=E}
+  const E=P.eq;for(const [arr,n,inv] of [[E.c,eqSC(P.ship),E.inv.c],[E.s,eqSS(P.ship),E.inv.s]]){while(arr.length>n){const k=arr.pop();if(k)inv[k]=(inv[k]||0)+1}while(arr.length<n)arr.push(null)}return E}
+function eqMods(){const E=eqP();const fc=E.c.filter(Boolean),fs=E.s.filter(Boolean);const nc=E.c.length,ns=E.s.length;
+  let dm=0,rg=0,rl=0;for(const k of fc){const C=CANNONS[k];dm+=C.dm;rg+=C.rg;rl+=C.rl}
+  let sp=0,tu=0;for(const k of fs){const A=SAILS[k];sp+=A.spd||1;tu+=A.turn||1}
+  return{dm:fc.length?dm/nc:.15,rg:fc.length?rg/fc.length:.7,rl:fc.length?rl/fc.length:1,spd:(.55+.45*fs.length/ns)*(fs.length?sp/fs.length:1),turn:fs.length?tu/fs.length:.85}}
+const _stats42=stats;stats=function(s){if(!(s&&s===me&&P))return _stats42(s);const m=eqMods(),oc=P.can,os=P.sail2;CANNONS.__eq={dm:m.dm,rg:m.rg,rl:m.rl};SAILS.__eq={spd:m.spd,turn:m.turn};P.can='__eq';P.sail2='__eq';
+  try{return _stats42(s)}finally{P.can=oc;P.sail2=os;delete CANNONS.__eq;delete SAILS.__eq}};
+function eqBest(){const E=eqP();for(const [arr,inv,D,key] of [[E.c,E.inv.c,CANNONS,'dm'],[E.s,E.inv.s,SAILS,'spd']]){for(let i=0;i<arr.length;i++)if(arr[i]){inv[arr[i]]=(inv[arr[i]]||0)+1;arr[i]=null}
+    const ks=Object.keys(inv).filter(k=>inv[k]>0&&D[k]).sort((a,b)=>(D[b][key]||1)-(D[a][key]||1));for(let i=0;i<arr.length;i++){const k=ks.find(k=>inv[k]>0);if(!k)break;arr[i]=k;inv[k]--}}restat()}
+let eqPick=null;
+function eqRows(){const E=eqP(),T=TYPES[P.ship];const ab=k=>(CANNONS[k]||SAILS[k]).n.replace(/kanone|segel/i,'').slice(0,6);
+  let h=`<div class="kpInfo"><span style="flex:1;min-width:200px">Dein Schiff <b>${esc(T.n)}</b> hat ${E.c.length} Kanonen-Plätze und ${E.s.length} Segel-Plätze. Leere Plätze kosten Schaden und Tempo. Tippe einen Platz an, um ihn zu bestücken oder zu leeren.</span><button class="btn" data-ka="eqbest">Bestes einbauen</button></div>`;
+  h+=`<div class="eqL"><b>Kanonen</b><div class="eqS">${E.c.map((k,i)=>`<button class="eqX ${k?'on':''} ${eqPick&&eqPick.t==='c'&&eqPick.i===i?'pk':''}" data-ka="eqslot" data-t="c" data-i="${i}">${k?'<i>💣</i><small>'+esc(ab(k))+'</small>':'<em>+</em>'}</button>`).join('')}</div></div>`;
+  h+=`<div class="eqL"><b>Segel</b><div class="eqS">${E.s.map((k,i)=>`<button class="eqX ${k?'on':''} ${eqPick&&eqPick.t==='s'&&eqPick.i===i?'pk':''}" data-ka="eqslot" data-t="s" data-i="${i}">${k?'<i>⛵</i><small>'+esc(ab(k))+'</small>':'<em>+</em>'}</button>`).join('')}</div></div>`;
+  if(eqPick){const inv=eqPick.t==='c'?E.inv.c:E.inv.s,D=eqPick.t==='c'?CANNONS:SAILS;const ks=Object.keys(inv).filter(k=>inv[k]>0&&D[k]);
+    h+=`<div class="eqPk"><b>Einbauen in Platz ${eqPick.i+1}:</b>${ks.length?ks.map(k=>`<button class="btn alt" data-ka="eqput" data-k="${k}">${esc(D[k].n)} (${inv[k]})</button>`).join(''):' <small>Nichts im Lager. Kauf unten nach.</small>'}</div>`}
+  const st=me?me.st:null;if(st)h+=`<div class="eqSt">Schaden ${Math.round(st.dmg)} · Reichweite ${Math.round(st.range)} · Nachladen ${st.rel.toFixed(1)} s · Tempo ${Math.round(st.spd)}</div>`;
+  h+='<h6 class="eqH">Kanonen kaufen (pro Stück)</h6>';for(const k in CANNONS){if(k==='__eq')continue;const C=CANNONS[k],pr=pieceC(k),lk=level()<(C.lvl||1),cp=n=>P.gold>=pr.g*n&&P.pearls>=pr.p*n;
+    h+=`<div class="kpRow"><span class="kpIc">💣</span><div><b>${esc(C.n)}</b><small>${esc(C.d)} · Lager ${E.inv.c[k]||0}${lk?' · ab Stufe '+C.lvl:''}</small></div><button class="btn" data-ka="eqbuy" data-t="c" data-k="${k}" data-n="1" ${lk||!cp(1)?'disabled':''}>${fmt(pr.g)} T${pr.p?' + '+pr.p+' P':''}</button><button class="btn alt" data-ka="eqbuy" data-t="c" data-k="${k}" data-n="4" ${lk||!cp(4)?'disabled':''}>4 Stück</button></div>`}
+  h+='<h6 class="eqH">Segel kaufen (pro Stück)</h6>';for(const k in SAILS){if(k==='__eq')continue;const A=SAILS[k],pr=pieceS(k),lk=level()<(A.lvl||1),cp=n=>P.gold>=pr.g*n&&P.pearls>=pr.p*n;
+    h+=`<div class="kpRow"><span class="kpIc">⛵</span><div><b>${esc(A.n)}</b><small>${esc(A.d)} · Lager ${E.inv.s[k]||0}${lk?' · ab Stufe '+A.lvl:''}</small></div><button class="btn" data-ka="eqbuy" data-t="s" data-k="${k}" data-n="1" ${lk||!cp(1)?'disabled':''}>${fmt(pr.g)} T${pr.p?' + '+pr.p+' P':''}</button></div>`}
+  return h}
+function eqAct(a,b){const E=eqP();
+  if(a==='eqbest'){eqBest();eqPick=null;sfx('coin')}
+  if(a==='eqslot'){const t=b.dataset.t,i=+b.dataset.i,arr=t==='c'?E.c:E.s,inv=t==='c'?E.inv.c:E.inv.s;if(arr[i]){inv[arr[i]]=(inv[arr[i]]||0)+1;arr[i]=null;eqPick={t,i};restat()}else eqPick=eqPick&&eqPick.t===t&&eqPick.i===i?null:{t,i}}
+  if(a==='eqput'&&eqPick){const arr=eqPick.t==='c'?E.c:E.s,inv=eqPick.t==='c'?E.inv.c:E.inv.s,k=b.dataset.k;if(inv[k]>0){inv[k]--;if(arr[eqPick.i])inv[arr[eqPick.i]]=(inv[arr[eqPick.i]]||0)+1;arr[eqPick.i]=k;const nx=arr.findIndex(x=>!x);eqPick=nx>=0&&inv[k]>0?{t:eqPick.t,i:nx}:null;restat();sfx('coin')}}
+  if(a==='eqbuy'){const t=b.dataset.t,k=b.dataset.k,n=+b.dataset.n,pr=t==='c'?pieceC(k):pieceS(k);if(P.gold<pr.g*n||P.pearls<pr.p*n)return;P.gold-=pr.g*n;P.pearls-=pr.p*n;const inv=t==='c'?E.inv.c:E.inv.s;inv[k]=(inv[k]||0)+n;sfx('coin')}}
+/* in das Kapitän-Fenster einhängen */
+const _kapRender42=kapRender;kapRender=function(){if(kapTab!=='eq')return _kapRender42();const tabs0=kapTab;kapTab='tal';_kapRender42();kapTab=tabs0;const el=$('kapW');
+  el.querySelectorAll('[data-kt]').forEach(b=>b.classList.remove('on'));const B=el.querySelector('.kpB');B.innerHTML=eqRows()};
+const _kapAct42=kapAct;kapAct=function(e){const b=e.target.closest('[data-ka]');if(b&&!b.disabled&&b.dataset.ka.startsWith('eq')){audio();eqAct(b.dataset.ka,b);save();kapRender();return}return _kapAct42(e)};
+const _kapWin42=kapWin;kapWin=function(t){_kapWin42(t);const T=$('kapW')?.querySelector('.kpT');if(T&&!T.querySelector('[data-kt="eq"]')){}};
+const _kapRender42b=kapRender;kapRender=function(){_kapRender42b();const T=$('kapW')?.querySelector('.kpT');if(T&&!T.querySelector('[data-kt="eq"]')){const b=document.createElement('button');b.dataset.kt='eq';b.textContent='Ausrüstung';if(kapTab==='eq')b.className='on';T.prepend(b)}};
+/* Werft-Knopf öffnet Ausrüstung */
+const _renderMenu42=renderMenu;renderMenu=function(){if(mTab==='laden'&&(sub.laden==='kanonen'||sub.laden==='segel'))sub.laden='schiffe';return _renderMenu42.apply(this,arguments)};
+function upd42Step(dt){if(!P||!me)return;eqP();if(P.ammo&&(typeof P.ammo.rund!=="number"||!isFinite(P.ammo.rund)))P.ammo.rund=3000;if(S.t%.5<dt){const e=$('sl_schwer');if(e){e.classList.toggle('on',P.sel==='schwer');const sm=e.querySelector('small');if(sm)sm.textContent=fmt(P.ammo.schwer||0)}
+  const r=$('sl_rund');if(r){const sm=r.querySelector('small');if(sm)sm.textContent=fmt(P.ammo.rund||0)}}
+  if(P.ship!==upd42Step.ship){upd42Step.ship=P.ship;restat()}}
+setTimeout(()=>{if(window.__kw)Object.assign(window.__kw,{eqP,eqMods,eqBest})},0);
+
+kapTab='eq';
 
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
