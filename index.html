@@ -957,6 +957,13 @@ body #dock #bar{grid-template-columns:repeat(9,auto)!important}
 #kapW .eqSt{font-size:12px;font-weight:700;color:#2f4a2a;margin:6px 0}
 #kapW .eqH{margin:10px 0 5px;font:400 15px/1 'Lilita One',system-ui;color:#5d1e12}
 
+.lbl .rkW{display:inline-block;vertical-align:-2px;margin-right:3px;font-style:normal}
+#kapW .rkTop{display:flex;gap:12px;align-items:center;margin-bottom:8px}#kapW .rkTop b{font:400 22px/1 'Lilita One',system-ui;color:#5d1e12;display:block}#kapW .rkTop small{font-size:12px;color:#6a4a2a}#kapW .rkTop>div{flex:1}
+#kapW .rkBar{height:8px;border-radius:4px;background:#5d403755;margin-top:6px;overflow:hidden}#kapW .rkBar u{display:block;height:100%;background:linear-gradient(90deg,#F5D061,#d4af37)}
+#kapW .rkL{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:5px}
+#kapW .rkR{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;background:#fff8e455;opacity:.55}#kapW .rkR.ok{opacity:1}#kapW .rkR.cur{background:#F5D06155;outline:2px solid #d4af37}
+#kapW .rkR b{font-size:11.5px;flex:1}#kapW .rkR small{font-size:10px;color:#6a4a2a}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B2239"><link rel="apple-touch-icon" href="icon-192.png"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 </head>
@@ -1018,7 +1025,7 @@ body #dock #bar{grid-template-columns:repeat(9,auto)!important}
 <div id="tutB"><b id="tutW"></b><span id="tutT"></span></div>
 <div id="shipV"><div class="box"><div class="mh"><h2 id="sT">Graue Witwe</h2><button class="x" id="sX" aria-label="Schließen">×</button></div><div class="sea"><div class="rig"><div class="mast" style="left:34%"></div><div class="sl" style="left:calc(34% + 9px)"></div><div class="fl" style="left:calc(34% + 9px)"></div><div class="mast" style="left:64%"></div><div class="sl" style="left:calc(64% + 9px)"></div></div><div class="hull" id="sHull"></div></div><div class="mb" id="sInfo"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>window.KW_BUILD='1797898203';window.KW_NEWS=["<b>Neu: Ausrüstung!</b> Jedes Schiff hat Plätze für Kanonen und Segel. Öffne rechts „Kapitän“ und dann „Ausrüstung“.", "Kanonen und Segel kaufst du jetzt einzeln. Leere Plätze kosten Schaden und Tempo. „Bestes einbauen“ füllt alles automatisch.", "Munition wird jetzt verbraucht. Du hast 3.000 Rundkugeln an Bord, Nachschub gibt es im Laden unter Munition. Neu ist die Schwere Kugel mit 135 % Schaden.", "Realistischere Grafik: echte Materialien statt Cartoon-Konturen."];</script>
+<script>window.KW_BUILD='1797898525';window.KW_NEWS=["<b>Neu: Rang und Ehre!</b> Für Siege bekommst du Rangpunkte. Es gibt 15 Ränge vom Schiffsjungen bis zum Flottenadmiral, und dein Abzeichen steht neben deinem Namen.", "Jede Beförderung bringt Taler und Perlen. Unter Kapitän und dann Rang siehst du alle Stufen.", "Werkstatt: Kanonen und Segel lassen sich mit Rohstoffen bis +5 veredeln (Kapitän, Ausrüstung).", "Beute: Gegner, Ungeheuer und Bosse lassen manchmal Kanonen und Segel fallen."];</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -2739,7 +2746,7 @@ addEventListener('resize',resize);
 let saveT=10,running=false;
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(running){sim(dt*TS);tutStep(dt);moreStep(dt*TS);upd20Step(dt);upd21Step(dt);upd23Step(dt);upd24Step(dt);upd25Step(dt);upd26Step(dt);upd27Step(dt);upd28Step(dt);upd29Step(dt);upd30Step(dt);upd31Step(dt);upd32Step(dt);upd34Step(dt);upd35Step(dt);upd36Step(dt);upd39Step(dt);upd40Step(dt);upd42Step(dt);render(dt);hud(dt);if((saveT-=dt)<0){saveT=10;save()}}
+  if(running){sim(dt*TS);tutStep(dt);moreStep(dt*TS);upd20Step(dt);upd21Step(dt);upd23Step(dt);upd24Step(dt);upd25Step(dt);upd26Step(dt);upd27Step(dt);upd28Step(dt);upd29Step(dt);upd30Step(dt);upd31Step(dt);upd32Step(dt);upd34Step(dt);upd35Step(dt);upd36Step(dt);upd39Step(dt);upd40Step(dt);upd42Step(dt);upd43Step(dt);render(dt);hud(dt);if((saveT-=dt)<0){saveT=10;save()}}
   requestAnimationFrame(loop);
 }
 
@@ -5551,6 +5558,51 @@ function upd42Step(dt){if(!P||!me)return;eqP();if(P.ammo&&(typeof P.ammo.rund!==
 setTimeout(()=>{if(window.__kw)Object.assign(window.__kw,{eqP,eqMods,eqBest})},0);
 
 kapTab='eq';
+
+/* ---------- Update 43: Rang und Ehre, Veredelung, Ausrüstungs-Beute ---------- */
+const RANKS43=[['Schiffsjunge',0],['Leichtmatrose',50],['Matrose',150],['Vollmatrose',350],['Bootsmannsmaat',700],['Bootsmann',1200],['Steuermann',2000],['Leutnant zur See',3200],['Kapitänleutnant',5000],['Korvettenkapitän',7500],['Fregattenkapitän',11000],['Kapitän zur See',16000],['Kommodore',23000],['Konteradmiral',32000],['Flottenadmiral',45000]];
+function rkIdx(rp){let i=0;for(let k=0;k<RANKS43.length;k++)if((rp||0)>=RANKS43[k][1])i=k;return i}
+function rkCol(i){return i<5?'#c98a4a':i<10?'#c9d2dc':'#F5D061'}
+function rkBadge(i,sz=16){const c=rkCol(i),n=i%5+1;let st='';for(let k=0;k<n;k++)st+=`<path d="M4 ${19-k*3.2}l8-4 8 4" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return`<svg class="rkB" viewBox="0 0 24 24" width="${sz}" height="${sz}"><rect x="1" y="1" width="22" height="22" rx="5" fill="#2b1d14" stroke="#140e10" stroke-width="1.5"/>${i>=10?'<path d="M12 3l1.4 2.8 3 .4-2.2 2 .6 3-2.8-1.5-2.8 1.5.6-3-2.2-2 3-.4z" fill="#F5D061" transform="translate(0,-1) scale(1)"/>':''}${st}</svg>`}
+function rpAdd(n,why){if(!P||!n)return;const a=rkIdx(P.rp);P.rp=(P.rp||0)+Math.round(n);const b=rkIdx(P.rp);
+  if(b>a){const g=b*1500,pe=b*3;P.gold+=g;P.pearls+=pe;sfx('win');kwWin('Beförderung!',`<div class="kfRes"><p>${rkBadge(b,64)}</p><p><b>${RANKS43[b][0]}</b></p><p>+${fmt(g)} Taler · +${pe} Perlen</p></div>`)}save()}
+const _sink43=sink;sink=function(s,src){const was=s&&!s.dead&&s!==me;const r=_sink43.apply(this,arguments);
+  try{if(was&&s.dead&&(src===me||(s.meHitT&&S.t-s.meHitT<20))){const T=TYPES[s.type]||{};const lv=s.lvl||1;
+    rpAdd(s.ai==='remote'?30:s.boss?50:T.monster?5+lv*1.5:2+lv);
+    const inMs=typeof MS!=='undefined'&&MS.on&&MS.L&&MS.L.t!=='grotte';const ch=s.boss?.6:T.monster?.12:.04;if(!inMs&&Math.random()<ch)eqDrop(s.boss?2:0)}}catch(e){}return r};
+const _sagaComplete43=sagaComplete;sagaComplete=function(q){const was=curQ()===q;const r=_sagaComplete43.apply(this,arguments);if(was)rpAdd(10);return r};
+const _ttick43=taskTick;taskTick=function(kind,n=1){_ttick43(kind,n);if(kind==='tower')rpAdd(10);if(kind==='isl')rpAdd(40)};
+function eqDrop(bonus){const E=eqP(),top=Math.max(1,mapNo(S.map))+2+bonus;const isC=Math.random()<.6,D=isC?CANNONS:SAILS;
+  const ks=Object.keys(D).filter(k=>k!=='__eq'&&(D[k].lvl||1)<=top&&(D[k].price||D[k].pearls));if(!ks.length)return;const w=ks.map(k=>1/(1+(D[k].lvl||1)*.25));let r=Math.random()*w.reduce((a,b)=>a+b,0),k=ks[0];for(let i=0;i<ks.length;i++){r-=w[i];if(r<=0){k=ks[i];break}}
+  const inv=isC?E.inv.c:E.inv.s;inv[k]=(inv[k]||0)+1;gain(`⚙ Beute: ${D[k].n} (im Lager)`);sfx('coin')}
+/* Veredelung */
+function upL(t,k){const E=eqP();E.up=E.up||{c:{},s:{}};return E.up[t][k]||0}
+function upCost(t,k){const L=upL(t,k)+1,D=t==='c'?CANNONS[k]:SAILS[k],tf=1+(D.lvl||1)*.25;return{g:Math.round(350*L*tf/50)*50,r:t==='c'?{planken:4*L,pulver:4*L}:{planken:3*L,seide:3*L}}}
+eqMods=function(){const E=eqP();E.up=E.up||{c:{},s:{}};const fc=E.c.filter(Boolean),fs=E.s.filter(Boolean),nc=E.c.length,ns=E.s.length;
+  let dm=0,rg=0,rl=0;for(const k of fc){const C=CANNONS[k],u=E.up.c[k]||0;dm+=C.dm*(1+.04*u);rg+=C.rg*(1+.02*u);rl+=C.rl}
+  let sp=0,tu=0;for(const k of fs){const A=SAILS[k],u=E.up.s[k]||0;sp+=(A.spd||1)*(1+.03*u);tu+=(A.turn||1)*(1+.02*u)}
+  return{dm:fc.length?dm/nc:.15,rg:fc.length?rg/fc.length:.7,rl:fc.length?rl/fc.length:1,spd:(.55+.45*fs.length/ns)*(fs.length?sp/fs.length:1),turn:fs.length?tu/fs.length:.85}};
+const _eqRows43=eqRows;eqRows=function(){let h=_eqRows43();
+  h+='<h6 class="eqH">Werkstatt: Veredeln</h6><div class="kpInfo"><span style="flex:1">Jede Stufe macht alle Teile dieser Sorte stärker: Kanonen +4 % Schaden und +2 % Reichweite, Segel +3 % Tempo. Höchstens +5. Rohstoffe bekommst du aus Treibgut und vom Markt.</span></div>';
+  const E=eqP(),R=P.res||{};const rows=[];for(const k in E.inv.c)rows.push(['c',k]);for(const k of new Set(E.c.filter(Boolean)))if(!(k in E.inv.c))rows.push(['c',k]);for(const k in E.inv.s)rows.push(['s',k]);for(const k of new Set(E.s.filter(Boolean)))if(!(k in E.inv.s))rows.push(['s',k]);
+  const seen=new Set();for(const [t,k] of rows){if(seen.has(t+k))continue;seen.add(t+k);const D=t==='c'?CANNONS[k]:SAILS[k];if(!D)continue;const L=upL(t,k);
+    if(L>=5){h+=`<div class="kpRow"><span class="kpIc">${t==='c'?'💣':'⛵'}</span><div><b>${esc(D.n)} +${L}</b><small>Höchste Stufe erreicht</small></div></div>`;continue}
+    const c=upCost(t,k),ok=P.gold>=c.g&&Object.entries(c.r).every(([r,n])=>(R[r]||0)>=n);
+    h+=`<div class="kpRow"><span class="kpIc">${t==='c'?'💣':'⛵'}</span><div><b>${esc(D.n)} +${L} → +${L+1}</b><small>${fmt(c.g)} Taler · ${Object.entries(c.r).map(([r,n])=>`${n} ${RES[r].n} (${R[r]||0})`).join(' · ')}</small></div><button class="btn" data-ka="equp" data-t="${t}" data-k="${k}" ${ok?'':'disabled'}>Veredeln</button></div>`}
+  return h};
+const _eqAct43=eqAct;eqAct=function(a,b){if(a!=='equp')return _eqAct43(a,b);const t=b.dataset.t,k=b.dataset.k,E=eqP(),c=upCost(t,k);if(upL(t,k)>=5||P.gold<c.g)return;
+  for(const [r,n] of Object.entries(c.r))if((P.res[r]||0)<n)return;P.gold-=c.g;for(const [r,n] of Object.entries(c.r))P.res[r]-=n;E.up[t][k]=upL(t,k)+1;restat();sfx('win');toast(`${(t==='c'?CANNONS:SAILS)[k].n} ist jetzt +${E.up[t][k]}`)};
+/* Rang-Tab */
+const _kapRender43=kapRender;kapRender=function(){if(kapTab!=='rang'){_kapRender43();rkTab();return}kapTab='tal';_kapRender43();kapTab='rang';rkTab();const el=$('kapW');el.querySelectorAll('[data-kt]').forEach(b=>b.classList.toggle('on',b.dataset.kt==='rang'));
+  const i=rkIdx(P.rp),nx=RANKS43[i+1];let h=`<div class="rkTop">${rkBadge(i,58)}<div><b>${RANKS43[i][0]}</b><small>${fmt(P.rp||0)} Rangpunkte${nx?' · noch '+fmt(nx[1]-(P.rp||0))+' bis '+nx[0]:' · höchster Rang!'}</small>${nx?`<div class="rkBar"><u style="width:${Math.round(100*((P.rp||0)-RANKS43[i][1])/(nx[1]-RANKS43[i][1]))}%"></u></div>`:''}</div></div>
+  <div class="kpInfo"><span>Rangpunkte gibt es für versenkte Schiffe (mehr für höhere Stufen), Ungeheuer, Bosse, Türme, eroberte Inseln, Kampagnen-Aufträge und Siege gegen andere Kapitäne. Jede Beförderung bringt Taler und Perlen.</span></div><div class="rkL">`;
+  RANKS43.forEach(([n,p],k)=>{h+=`<div class="rkR ${k<=i?'ok':''} ${k===i?'cur':''}">${rkBadge(k,26)}<b>${n}</b><small>${fmt(p)}</small></div>`});
+  el.querySelector('.kpB').innerHTML=h+'</div>'};
+function rkTab(){const T=$('kapW')?.querySelector('.kpT');if(T&&!T.querySelector('[data-kt="rang"]')){const b=document.createElement('button');b.dataset.kt='rang';b.textContent='Rang';T.append(b)}}
+function rkStep(){if(!me||!me.lbl||!P)return;const i=rkIdx(P.rp);let b=me.lbl.querySelector('.rkW');if(!b){b=document.createElement('i');b.className='rkW';me.lbl.firstChild.before(b)}if(b.dataset.i!==String(i)){b.dataset.i=i;b.innerHTML=rkBadge(i,14);b.title=RANKS43[i][0]}}
+function upd43Step(dt){if(!P)return;if(P.rp===undefined)P.rp=Math.round((P.sunk||0)*4+(P.caps||0)*40);if(S.t%1<dt)rkStep()}
+setTimeout(()=>{if(window.__kw)Object.assign(window.__kw,{rpAdd,eqDrop,RANKS43,rkIdx})},0);
 
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
